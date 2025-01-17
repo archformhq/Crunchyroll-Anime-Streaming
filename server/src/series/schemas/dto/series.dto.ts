@@ -8,12 +8,7 @@ import {
 } from 'class-validator';
 import { Transform } from 'class-transformer';
 
-function transformerStringArrayOrObject({ value }) {
-  if (Array.isArray(value) || typeof value === 'object') return value;
-  if (typeof value === 'string' && value.trim() !== '')
-    return JSON.parse(value);
-  return value;
-}
+import { transformerStringArrayOrObject } from 'src/common/transformer';
 
 export class CreateSeriesFormDto {
   @IsNotEmpty()
