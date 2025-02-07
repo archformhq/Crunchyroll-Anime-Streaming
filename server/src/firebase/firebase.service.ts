@@ -12,6 +12,9 @@ const GOOGLE_APIS_ENDPOINT = 'https://storage.googleapis.com';
 @Injectable()
 export class FirebaseService implements OnModuleInit {
   onModuleInit() {
+    const firebaseIsDepricated = process.env.FIREBASE_IS_DEPRICATED;
+    if (firebaseIsDepricated) return;
+
     const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY;
     const storageBucket = process.env.FIREBASE_BUCKET_NAME;
 
